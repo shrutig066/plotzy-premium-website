@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}Plotzy | Real Estate{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Explore verified real estate projects and properties with Plotzy.{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{% block canonical_url %}{{ request.url }}{% endblock %}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plotzy">
+  <meta property="og:title" content="{% block og_title %}Plotzy Real Estate{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Verified real estate projects and properties.{% endblock %}">
+  <meta property="og:url" content="{{ request.url }}">
+  <meta property="og:image" content="{% block og_image %}{{ url_for('static', filename='img/og-default.svg', _external=True) }}{% endblock %}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}Plotzy Real Estate{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Verified real estate projects and properties.{% endblock %}">
+  <meta name="twitter:image" content="{% block twitter_image %}{{ url_for('static', filename='img/og-default.svg', _external=True) }}{% endblock %}">
+
+  {% block extra_schema %}{% endblock %}
+
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #647789;
+      --brand: #0e766e;
+      --brand-dark: #095c56;
+      --accent: #c59a5a;
+      --paper: #f6f7f5;
+      --line: #e4e9e6;
+      --shadow: 0 14px 38px rgba(23, 43, 58, .08);
+      --shadow-hover: 0 20px 48px rgba(23, 43, 58, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Nunito", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 14px clamp(18px, 4vw, 64px);
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 18px rgba(23, 43, 58, .05);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo img {
+      display: block;
+      width: 160px;
+      max-height: 48px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #3f5361;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--brand);
+    }
+
+    .nav-links a.active::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 2px;
+      background: var(--brand);
+      content: "";
+    }
+
+    .header-actions a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-actions a:hover,
+    .btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 42px);
+    }
+
+    .page-title {
+      margin: 8px 0 12px;
+      color: var(--ink);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 900;
+      letter-spacing: -.035em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-img {
+      height: 220px;
+      overflow: hidden;
+      background: #e9efeb;
+    }
+
+    .card-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.035);
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 19px;
+    }
+
+    .addr,
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .addr i,
+    .meta i {
+      color: var(--brand);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      color: var(--brand);
+      font-weight: 900;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      background: rgba(0, 0, 0, .45);
+    }
+
+    .sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100%;
+      padding: 22px;
+      background: #fff;
+      transform: translateX(-100%);
+      transition: transform .3s ease;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 0;
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      color: var(--brand);
+    }
+
+    .floating-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .floating-btn {
+      display: flex;
+      width: 52px;
+      height: 52px;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      border-radius: 50%;
+      box-shadow: 0 8px 22px rgba(23, 43, 58, .2);
+      font-size: 21px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toggle-btn { background: var(--accent); }
+    .call-btn { background: var(--brand); }
+    .whatsapp-btn { background: #25d366; }
+    .insta-btn { background: #e1306c; }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .25s ease;
+    }
+
+    .social-links.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 20px;
+      color: var(--muted);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .header-actions a { padding: 9px 12px; font-size: 13px; }
+      main { padding: 18px; }
+      .card-img { height: 205px; }
+    }
+
+    @media (max-width: 480px) {
+      .logo img { width: 135px; }
+      footer { font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <a href="/">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Plotzy">
+      </a>
+    </div>
+
+    <div class="header-right">
+      <nav class="nav-links">
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/listings"
+           class="{% if request.path == '/listings' or request.path.startswith('/listing') %}active{% endif %}">
+          Projects &amp; Properties
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+918669291771">
+          <i class="fa-solid fa-phone"></i> +91 8669291771
+        </a>
+      </div>
+
+      <div class="menu-toggle" onclick="openSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()">
+    <div class="sidebar" id="sidebar" onclick="event.stopPropagation()">
+      <h3>Menu</h3>
+      <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="/listings">Projects &amp; Properties</a>
+    </div>
+  </div>
+
+  <main class="{% block main_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="floating-wrap">
+    <div class="social-links" id="socialLinks">
+      <a href="tel:+918669291771" class="floating-btn call-btn" aria-label="Call Plotzy">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://wa.me/918669291771" class="floating-btn whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a href="https://www.instagram.com/plotzy_realestate" class="floating-btn insta-btn" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+    </div>
+
+    <div class="floating-btn toggle-btn" onclick="toggleSocials()" aria-label="Show contact links">
+      <i class="fa-solid fa-plus" id="toggleIcon"></i>
+    </div>
+  </div>
+
+  <footer>
+    All Rights Reserved © 2025 Plotzy - Powered by AK Enterprises
+    MAHA RERA NO: A031332501201
+  </footer>
+
+  <script>
+    function toggleSocials() {
+      const links = document.getElementById("socialLinks");
+      const icon = document.getElementById("toggleIcon");
+      links.classList.toggle("open");
+      icon.classList.toggle("fa-plus");
+      icon.classList.toggle("fa-xmark");
+    }
+
+    function openSidebar() {
+      document.getElementById("sidebarOverlay").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("sidebar").classList.add("open");
+      }, 10);
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebar").classList.remove("open");
+      setTimeout(() => {
+        document.getElementById("sidebarOverlay").style.display = "none";
+      }, 300);
+    }
+  </script>
+</body>
+</html>

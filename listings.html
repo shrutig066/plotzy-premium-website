@@ -1,0 +1,504 @@
+{% extends "base.html" %}
+
+{% block title %}
+Projects & Properties in Vasai, Virar, Naigaon & Nallasopara | Plotzy
+{% endblock %}
+
+{% block meta_description %}
+Browse verified residential projects and properties in Vasai, Virar, Naigaon & Nallasopara. Filter by location, price, and status. RERA-approved projects with transparent pricing.
+{% endblock %}
+
+{% block canonical_url %}
+https://www.plotzy.in/listings
+{% endblock %}
+
+{% block og_title %}
+Projects & Properties | Plotzy Real Estate
+{% endblock %}
+
+{% block og_description %}
+Explore RERA-approved residential projects and properties across Vasai, Virar, Naigaon & Nallasopara. Filter by price, status, and location.
+{% endblock %}
+
+{% block twitter_title %}
+Projects & Properties in Vasai–Virar | Plotzy
+{% endblock %}
+
+{% block twitter_description %}
+Find verified real estate projects and properties with advanced filters and transparent pricing.
+{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects & Properties",
+  "url": "https://www.plotzy.in/listings",
+  "description": "Listing of residential projects and properties in Vasai, Virar, Naigaon & Nallasopara.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Plotzy",
+    "url": "https://www.plotzy.in"
+  }
+}
+</script>
+{% endblock %}
+
+{% block main_class %}full-width{% endblock %}
+
+{% block content %}
+<style>
+.page-wrap {
+  padding: 10px 24px 40px;
+}
+
+.page-title {
+  margin: 6px 0 12px;
+}
+
+.filter-bar {
+  position: static;
+  z-index: 20;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.filter-row select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.clear-btn {
+  padding: 10px 14px;
+  color: #fff;
+  background: #8d4b45;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.mobile-filter-btn {
+  display: none;
+  margin-bottom: 12px;
+}
+
+.mobile-filter-btn button {
+  width: 100%;
+  padding: 12px;
+  color: #fff;
+  background: var(--brand);
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.mobile-filter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  background: rgba(0, 0, 0, .45);
+}
+
+.mobile-filter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 300px;
+  max-width: 85vw;
+  height: 100%;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: var(--shadow-hover);
+  transform: translateX(-110%);
+  transition: transform .3s ease;
+}
+
+.mobile-filter.open {
+  transform: translateX(0);
+}
+
+.mobile-filter-overlay.show {
+  display: block;
+}
+
+.mobile-filter .filter-row {
+  grid-template-columns: 1fr;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  min-width: 0;
+}
+
+.card-img {
+  height: 210px;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  flex: 1;
+}
+
+.addr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.meta {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.meta div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  color: var(--brand);
+  font-weight: 900;
+}
+
+.btn {
+  padding: 9px 14px;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.loader {
+  padding: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .listing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .page-wrap {
+    padding: 10px 0 36px;
+  }
+
+  .filter-bar {
+    display: none;
+  }
+
+  .mobile-filter-btn {
+    display: block;
+  }
+
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .card-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+function formatPrice(value) {
+  value = Number(value);
+
+  if (value >= 10000000) {
+    return (value / 10000000).toFixed(2).replace(".00", "") + " Cr";
+  }
+
+  if (value >= 100000) {
+    return (value / 100000).toFixed(2).replace(".00", "") + " L";
+  }
+
+  return value.toLocaleString("en-IN");
+}
+</script>
+
+<div class="page-wrap">
+  <h1 class="page-title">Projects &amp; Properties</h1>
+
+  <div class="mobile-filter-btn">
+    <button onclick="openMobileFilter()">☰ Filters</button>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-row">
+      <select id="fLocation">
+        <option value="">All Locations</option>
+        <option>Naigaon East</option>
+        <option>Naigaon West</option>
+        <option>Vasai East</option>
+        <option>Vasai West</option>
+        <option>Nallasopara East</option>
+        <option>Nallasopara West</option>
+        <option>Virar East</option>
+        <option>Virar West</option>
+      </select>
+
+      <select id="fStatus">
+        <option value="">All Status</option>
+        <option>Pre Launch</option>
+        <option>Under Construction</option>
+        <option>Near Possesion</option>
+        <option>Ready to Move</option>
+      </select>
+
+      <select id="minPrice">
+        <option value="">Min Price</option>
+      </select>
+
+      <select id="maxPrice">
+        <option value="">Max Price</option>
+      </select>
+
+      <button class="btn" onclick="applyFilters()">Apply</button>
+      <button class="clear-btn" onclick="clearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <div class="mobile-filter-overlay" onclick="closeMobileFilter()"></div>
+
+  <div class="mobile-filter" id="mobileFilter">
+    <h3>Filters</h3>
+
+    <div class="filter-row">
+      <select id="mLocation"></select>
+      <select id="mStatus"></select>
+      <select id="mMinPrice">
+        <option value="">Min Price</option>
+      </select>
+      <select id="mMaxPrice">
+        <option value="">Max Price</option>
+      </select>
+
+      <button class="btn" onclick="applyFilters(); closeMobileFilter()">Apply</button>
+      <button class="clear-btn" onclick="clearFilters(); closeMobileFilter()">Clear</button>
+    </div>
+  </div>
+
+  <div id="grid" class="listing-grid"></div>
+  <div id="loader" class="loader">Loading more...</div>
+</div>
+
+<script>
+const data = {{ listings|tojson }};
+let visible = 0;
+const chunk = 6;
+let filtered = [...data];
+
+const grid = document.getElementById("grid");
+const loader = document.getElementById("loader");
+
+const fLocation = document.getElementById("fLocation");
+const fStatus = document.getElementById("fStatus");
+const minPrice = document.getElementById("minPrice");
+const maxPrice = document.getElementById("maxPrice");
+
+const mLocation = document.getElementById("mLocation");
+const mStatus = document.getElementById("mStatus");
+const mMinPrice = document.getElementById("mMinPrice");
+const mMaxPrice = document.getElementById("mMaxPrice");
+const mobileFilter = document.getElementById("mobileFilter");
+
+mLocation.innerHTML = fLocation.innerHTML;
+mStatus.innerHTML = fStatus.innerHTML;
+
+function populatePrices() {
+  const prices = [];
+
+  for (let value = 500000; value <= 10000000; value += 500000) {
+    prices.push(value);
+  }
+
+  for (let value = 20000000; value <= 50000000; value += 1000000) {
+    prices.push(value);
+  }
+
+  prices.forEach(value => {
+    const label = value >= 10000000
+      ? (value / 10000000) + " Cr"
+      : (value / 100000) + " L";
+
+    [minPrice, mMinPrice].forEach(select => {
+      select.add(new Option(label, value));
+    });
+
+    [maxPrice, mMaxPrice].forEach(select => {
+      select.add(new Option(label, value));
+    });
+  });
+}
+
+populatePrices();
+
+function openMobileFilter() {
+  mobileFilter.classList.add("open");
+  document.querySelector(".mobile-filter-overlay").classList.add("show");
+}
+
+function closeMobileFilter() {
+  mobileFilter.classList.remove("open");
+  document.querySelector(".mobile-filter-overlay").classList.remove("show");
+}
+
+function applyFilters() {
+  const location = fLocation.value || mLocation.value;
+  const status = fStatus.value || mStatus.value;
+  const min = minPrice.value || mMinPrice.value;
+  const max = maxPrice.value || mMaxPrice.value;
+  const userMin = min ? Number(min) : null;
+  const userMax = max ? Number(max) : null;
+
+  filtered = data.filter(listing => {
+    if (location && listing.location !== location) return false;
+    if (status && listing.status !== status) return false;
+
+    const listingMin = Number(listing.min_price);
+    const listingMax = Number(listing.max_price);
+
+    if (userMin === null && userMax !== null) return listingMin <= userMax;
+    if (userMin !== null && userMax === null) return listingMax >= userMin;
+    if (userMin !== null && userMax !== null) {
+      return listingMax >= userMin && listingMin <= userMax;
+    }
+
+    return true;
+  });
+
+  visible = 0;
+  renderListings();
+}
+
+function clearFilters() {
+  document.querySelectorAll(".filter-row select").forEach(select => {
+    select.value = "";
+  });
+
+  filtered = [...data];
+  visible = 0;
+  renderListings();
+}
+
+function renderListings() {
+  const slice = filtered.slice(0, visible + chunk);
+  grid.innerHTML = "";
+
+  slice.forEach(listing => {
+    const image = listing.images && listing.images.length
+      ? `<img src="${listing.images[0]}" alt="${listing.title}">`
+      : "";
+
+    grid.innerHTML += `
+      <a href="/listing/${listing._id}" class="card">
+        <div class="card-img">${image}</div>
+
+        <div class="card-body">
+          <h3>${listing.title}</h3>
+
+          <div class="addr">
+            <i class="fa-solid fa-location-dot"></i>
+            ${listing.address}, ${listing.location}
+          </div>
+
+          <div class="meta">
+            <div>
+              <i class="fa-solid fa-expand"></i>
+              ${listing.min_area} – ${listing.max_area} Sq.Ft.
+            </div>
+            <div>
+              <i class="fa-solid fa-clock"></i>
+              ${listing.status}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span class="price">
+            ₹${formatPrice(listing.min_price)} – ${formatPrice(listing.max_price)}
+          </span>
+          <span class="btn">Details</span>
+        </div>
+      </a>
+    `;
+  });
+
+  visible = slice.length;
+  loader.style.display = visible >= filtered.length ? "none" : "block";
+}
+
+window.addEventListener("scroll", () => {
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.body.offsetHeight - 200;
+
+  if (nearBottom && visible < filtered.length) {
+    renderListings();
+  }
+});
+
+renderListings();
+</script>
+{% endblock %}

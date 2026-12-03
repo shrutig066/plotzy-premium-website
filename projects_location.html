@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}
+Projects & Flats in {{ location_name }} | 1, 2 & 3 BHK | Plotzy
+{% endblock %}
+
+{% block meta_description %}
+Explore verified residential projects and 1, 2 & 3 BHK flats in {{ location_name }}. RERA-approved builders, transparent pricing, floor plans & site visit assistance by Plotzy.
+{% endblock %}
+
+{% block canonical_url %}
+https://www.plotzy.in/projects/{{ location_slug }}
+{% endblock %}
+
+{% block og_title %}
+Projects & Flats in {{ location_name }} | Plotzy
+{% endblock %}
+
+{% block og_description %}
+Browse RERA-approved residential projects in {{ location_name }}. Compare prices, configurations, and book site visits with Plotzy.
+{% endblock %}
+
+{% block twitter_title %}
+Flats in {{ location_name }} | Plotzy
+{% endblock %}
+
+{% block twitter_description %}
+Verified residential projects in {{ location_name }} with transparent pricing and expert guidance.
+{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Residential Projects in {{ location_name }}",
+  "url": "https://www.plotzy.in/projects/{{ location_slug }}",
+  "description": "Listing of residential projects and flats in {{ location_name }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Plotzy",
+    "url": "https://www.plotzy.in"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<style>
+.location-page {
+  padding: 10px 0 48px;
+}
+
+.location-intro {
+  max-width: 760px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.location-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.location-card-image {
+  height: 210px;
+  overflow: hidden;
+  background: #e9efeb;
+}
+
+.location-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.location-card:hover img {
+  transform: scale(1.035);
+}
+
+.location-card-body {
+  flex: 1;
+  padding: 18px;
+}
+
+.location-card-body h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.location-address,
+.location-meta {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.location-address i,
+.location-meta i {
+  width: 18px;
+  color: var(--brand);
+}
+
+.location-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.location-price {
+  color: var(--brand);
+  font-weight: 900;
+}
+
+.location-button {
+  padding: 9px 14px;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.location-copy {
+  margin-top: 38px;
+  padding: 24px;
+  color: #455b69;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  line-height: 1.8;
+}
+
+.location-copy h2,
+.nearby-locations h2 {
+  color: var(--ink);
+}
+
+.nearby-locations {
+  margin-top: 32px;
+}
+
+.nearby-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.nearby-links a {
+  display: inline-block;
+  padding: 10px 15px;
+  color: var(--brand);
+  background: #eaf3f0;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nearby-links a:hover {
+  color: #fff;
+  background: var(--brand);
+}
+
+@media (max-width: 900px) {
+  .location-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-copy {
+    padding: 18px;
+  }
+
+  .location-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+
+<div class="location-page">
+  <h1 class="page-title">Residential Projects in {{ location_name }}</h1>
+
+  <p class="location-intro">
+    Explore verified 1, 2 &amp; 3 BHK flats and residential projects in
+    {{ location_name }}.
+  </p>
+
+  <div class="location-grid">
+    {% for listing in listings %}
+    <a href="/listing/{{ listing._id }}" class="location-card">
+      <div class="location-card-image">
+        {% if listing.images and listing.images|length > 0 %}
+        <img
+          src="{{ listing.images[0] }}"
+          alt="{{ listing.title }} in {{ location_name }}">
+        {% endif %}
+      </div>
+
+      <div class="location-card-body">
+        <h2>{{ listing.title }}</h2>
+
+        <div class="location-address">
+          <i class="fa-solid fa-location-dot"></i>
+          {{ listing.address }}, {{ location_name }}
+        </div>
+
+        <div class="location-meta">
+          <div>
+            <i class="fa-solid fa-expand"></i>
+            {{ listing.min_area }} – {{ listing.max_area }} Sq.Ft.
+          </div>
+          <div>
+            <i class="fa-solid fa-clock"></i>
+            {{ listing.status }}
+          </div>
+        </div>
+      </div>
+
+      <div class="location-card-footer">
+        <span class="location-price">
+          ₹{{ listing.min_price }} – ₹{{ listing.max_price }}
+        </span>
+        <span class="location-button">View Details</span>
+      </div>
+    </a>
+    {% else %}
+    <p>No projects are currently listed in {{ location_name }}.</p>
+    {% endfor %}
+  </div>
+
+  <section class="location-copy">
+    <h2>Why Buy Property in {{ location_name }}?</h2>
+
+    <p>
+      {{ location_name }} offers a range of homes for buyers looking for
+      convenient access to local transport, schools, hospitals, and shops.
+      Compare available projects and contact Plotzy to arrange a site visit.
+    </p>
+
+    <p>
+      Project details, approvals, amenities, and prices can change. Contact the
+      developer or Plotzy to confirm current information before making a
+      purchase decision.
+    </p>
+  </section>
+
+  <section class="nearby-locations">
+    <h2>Explore Nearby Locations</h2>
+
+    <ul class="nearby-links">
+      <li><a href="/projects/vasai-west">Vasai West</a></li>
+      <li><a href="/projects/vasai-east">Vasai East</a></li>
+      <li><a href="/projects/virar-west">Virar West</a></li>
+      <li><a href="/projects/virar-east">Virar East</a></li>
+      <li><a href="/projects/naigaon-east">Naigaon East</a></li>
+      <li><a href="/projects/naigaon-west">Naigaon West</a></li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

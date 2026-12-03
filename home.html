@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block title %}
+Plotzy | Real Estate Projects in Vasai, Virar, Naigaon & Nallasopara
+{% endblock %}
+
+{% block meta_description %}
+Plotzy is a trusted real estate platform offering verified residential projects, 1, 2 & 3 BHK flats and properties in Vasai, Virar, Naigaon & Nallasopara.
+{% endblock %}
+
+{% block canonical_url %}
+https://www.plotzy.in/
+{% endblock %}
+
+{% block og_title %}
+Plotzy | Verified Real Estate Projects Near You
+{% endblock %}
+
+{% block og_description %}
+Discover residential projects and properties in Vasai, Virar, Naigaon & Nallasopara with Plotzy.
+{% endblock %}
+
+{% block twitter_title %}
+Plotzy Real Estate | Buy Property with Confidence
+{% endblock %}
+
+{% block twitter_description %}
+Verified projects, transparent pricing, and expert real estate guidance across Vasai–Virar.
+{% endblock %}
+
+{% block content %}
+<style>
+.home-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin: 8px 0 54px;
+  padding: clamp(28px, 6vw, 76px);
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(13, 34, 43, .84), rgba(13, 34, 43, .28)),
+    url("{{ url_for('static', filename='img/heroImg.svg') }}") center/cover no-repeat;
+  border-radius: 24px;
+  box-shadow: var(--shadow-hover);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-badge {
+  padding: 7px 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero-badge.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.home-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.home-hero p {
+  max-width: 560px;
+  margin: 0 0 28px;
+  color: #edf5f3;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.hero-button.primary {
+  color: #fff;
+  background: var(--brand);
+}
+
+.hero-button.secondary {
+  color: var(--ink);
+  background: #fff;
+}
+
+.home-section {
+  margin: 0 0 58px;
+}
+
+.home-section h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -.025em;
+}
+
+.section-intro {
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.home-service-grid,
+.home-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-service,
+.home-contact {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.home-service i,
+.home-contact i {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--brand);
+  background: #e8f3f0;
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.home-service h3,
+.home-contact h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.home-service p,
+.home-contact p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.home-contact a {
+  color: var(--brand);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.about-copy {
+  max-width: 900px;
+  color: #455b69;
+  line-height: 1.85;
+}
+
+.home-cta {
+  margin-top: 24px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .home-service-grid,
+  .home-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-service-grid,
+  .home-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    min-height: 460px;
+    margin-bottom: 42px;
+    padding: 28px 22px;
+  }
+
+  .home-hero p {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-button {
+    text-align: center;
+  }
+
+  .home-section {
+    margin-bottom: 42px;
+  }
+}
+</style>
+
+<section class="home-hero">
+  <div class="hero-copy">
+    <div class="hero-badges">
+      <span class="hero-badge primary">Verified Projects</span>
+      <span class="hero-badge">Transparent Pricing</span>
+    </div>
+
+    <h1>Your Dream Property, Our Responsibility</h1>
+    <p>Explore verified homes and projects across Vasai, Virar, Naigaon, and Nallasopara.</p>
+
+    <div class="hero-actions">
+      <a href="tel:+918669291771" class="hero-button primary">Call Plotzy</a>
+      <a href="/listings" class="hero-button secondary">Explore Properties</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Featured Projects &amp; Properties</h2>
+  <p class="section-intro">Explore a selection of properties and contact us to arrange a visit.</p>
+
+  <div class="listing-grid">
+    {% for listing in listings[:3] %}
+    <a href="/listing/{{ listing._id }}" class="card">
+      <div class="card-img">
+        {% if listing.images and listing.images|length > 0 %}
+        <img src="{{ listing.images[0] }}" alt="{{ listing.title }}">
+        {% endif %}
+      </div>
+
+      <div class="card-body">
+        <h3>{{ listing.title }}</h3>
+        <div class="addr">
+          <i class="fa-solid fa-location-dot"></i>
+          {{ listing.address }}, {{ listing.location }}
+        </div>
+        <div class="meta">
+          <div><i class="fa-solid fa-house"></i> {{ listing.configuration }}</div>
+          <div><i class="fa-solid fa-clock"></i> {{ listing.status }}</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="price">₹{{ listing.min_price }} – ₹{{ listing.max_price }}</span>
+        <span class="btn">Details</span>
+      </div>
+    </a>
+    {% else %}
+    <p>No featured properties are available right now.</p>
+    {% endfor %}
+  </div>
+
+  <div class="home-cta">
+    <a href="/listings" class="btn">See All Projects &amp; Properties</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Services We Offer</h2>
+  <p class="section-intro">Guidance for each step of your property search.</p>
+
+  <div class="home-service-grid">
+    <article class="home-service">
+      <i class="fa-solid fa-house"></i>
+      <h3>Residential Sales</h3>
+      <p>Find a home that fits your needs and budget.</p>
+    </article>
+
+    <article class="home-service">
+      <i class="fa-solid fa-building"></i>
+      <h3>Commercial Spaces</h3>
+      <p>Explore offices and shops in growing locations.</p>
+    </article>
+
+    <article class="home-service">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <h3>Property Guidance</h3>
+      <p>Get support with project details and documentation.</p>
+    </article>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Why Choose Plotzy?</h2>
+  <p class="section-intro">Local knowledge, verified information, and support from enquiry to site visit.</p>
+
+  <div class="home-service-grid">
+    <article class="home-service">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Verified Projects</h3>
+      <p>Review project information and registration details before arranging a visit.</p>
+    </article>
+
+    <article class="home-service">
+      <i class="fa-solid fa-tag"></i>
+      <h3>Clear Pricing</h3>
+      <p>Ask our team about current prices, offers, and availability.</p>
+    </article>
+
+    <article class="home-service">
+      <i class="fa-solid fa-headset"></i>
+      <h3>Personal Assistance</h3>
+      <p>Get help comparing properties and planning your next steps.</p>
+    </article>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>About Plotzy</h2>
+  <div class="about-copy">
+    <p>
+      Plotzy helps homebuyers and investors discover residential projects across
+      Vasai, Virar, Naigaon, and Nallasopara. The team provides local property
+      guidance, project information, and help arranging site visits.
+    </p>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Contact Us</h2>
+  <p class="section-intro">Contact Plotzy for property enquiries, site visits, and assistance.</p>
+
+  <div class="home-contact-grid">
+    <article class="home-contact">
+      <i class="fa-solid fa-location-dot"></i>
+      <h3>Office Address</h3>
+      <p>Shop No. 04, Shreeji Arcade CHSL,<br>Samelpada, Nalasopara (W) – 401203.</p>
+    </article>
+
+    <article class="home-contact">
+      <i class="fa-solid fa-phone"></i>
+      <h3>Call or Email</h3>
+      <p>
+        <a href="tel:+918669291771">+91 86692 91771</a><br>
+        <a href="mailto:support@plotzy.in">support@plotzy.in</a>
+      </p>
+    </article>
+
+    <article class="home-contact">
+      <i class="fa-solid fa-share-nodes"></i>
+      <h3>Connect With Us</h3>
+      <p>
+        <a href="https://wa.me/918669291771" target="_blank" rel="noopener">WhatsApp</a><br>
+        <a href="https://www.instagram.com/plotzy_realestate" target="_blank" rel="noopener">Instagram</a>
+      </p>
+    </article>
+  </div>
+</section>
+{% endblock %}
